@@ -80,7 +80,7 @@ export default function RegisterView({ onNavigate, onRegisterSuccess }: Register
 
     const profileData = {
       fullname,
-      email: email.trim().toLowerCase(),
+      email,
       phone,
       matricNumber,
       school: finalSchool,

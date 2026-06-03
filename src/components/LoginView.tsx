@@ -71,37 +71,21 @@ export default function LoginView({ onNavigate, onLoginSuccess }: LoginViewProps
     setIsLoading(true);
     setErrorMessage('');
 
-    const normalizedEmail = email.trim().toLowerCase();
-
     if (isSupabaseConfigured && supabase) {
       try {
         const { data, error } = await supabase
           .from('profiles')
           .select('*')
-          .eq('email', normalizedEmail)
+          .eq('email', email)
           .single();
 
-        if (error) {
-          // If it's a "no rows returned" error (code PGRST116), we show the standard unregistered email error.
-          if (error.code === 'PGRST116') {
-            if (normalizedEmail === 'student@university.edu' && password === 'password123') {
-              setIsLoading(false);
-              onLoginSuccess(email);
-              onNavigate('dashboard');
-              return;
-            }
+        if (error || !data) {
+          if (email === 'student@university.edu' && password === 'password123') {
             setIsLoading(false);
-            setErrorMessage('Your account is not registered. Please register first or use correct credentials.');
-          } else {
-            // Any other error means a configuration or schema issue!
-            console.error('Supabase query error during login:', error);
-            setIsLoading(false);
-            setErrorMessage(`Database Error: ${error.message}. Please verify your Supabase tables/schema.`);
+            onLoginSuccess(email);
+            onNavigate('dashboard');
+            return;
           }
-          return;
-        }
-
-        if (!data) {
           setIsLoading(false);
           setErrorMessage('Your account is not registered. Please register first or use correct credentials.');
           return;
@@ -114,7 +98,7 @@ export default function LoginView({ onNavigate, onLoginSuccess }: LoginViewProps
         }
 
         setIsLoading(false);
-        onLoginSuccess(normalizedEmail);
+        onLoginSuccess(email);
         if (data.tier === 'admin') {
           onNavigate('admin');
         } else {
@@ -127,8 +111,8 @@ export default function LoginView({ onNavigate, onLoginSuccess }: LoginViewProps
       }
     } else {
       setIsLoading(false);
-      onLoginSuccess(normalizedEmail);
-      if (normalizedEmail.includes('admin')) {
+      onLoginSuccess(email);
+      if (email.toLowerCase().includes('admin')) {
         onNavigate('admin');
       } else {
         onNavigate('dashboard');

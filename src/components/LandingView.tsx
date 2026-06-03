@@ -7,13 +7,6 @@ import { useState, useEffect, useRef } from 'react';
 import { GraduationCap, Shield, Activity, RefreshCw, Users, BadgeAlert, Award, ArrowRight, Notebook, ChevronRight, CheckCircle2, BookOpen, Coins, Sparkles, Play, Pause, Download, Smartphone, Share, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 
-// Import image assets for Vite Compilation bundling
-import nigerianStudentHero from '../../IMAGE.png';
-import nigerianStudentMale from '../assets/images/nigerian_student_male_1780269506237.png';
-import nigerianStudentFemale from '../assets/images/nigerian_student_female_1780269524235.png';
-import nigerianStudentsGroup from '../assets/images/nigerian_students_group_1780269546516.png';
-
-
 interface LandingViewProps {
   onNavigate: (view: any) => void;
   isLoggedIn?: boolean;
@@ -648,7 +641,7 @@ export default function LandingView({ onNavigate, isLoggedIn }: LandingViewProps
               
                 <div className="relative rounded-xl overflow-hidden">
                   <img 
-                    src={nigerianStudentHero} 
+                    src="IMAGE.png" 
                     alt="Nigerian Student Workspace" 
                     referrerPolicy="no-referrer"
                     className="w-full h-auto object-contain rounded-xl max-h-[600px] transition-transform duration-700 font-sans text-xs text-outline mx-auto block"
@@ -900,7 +893,7 @@ export default function LandingView({ onNavigate, isLoggedIn }: LandingViewProps
                 </p>
                 <div className="flex items-center gap-4 border-t border-outline-variant pt-4">
                   <img 
-                    src={nigerianStudentMale} 
+                    src="/src/assets/images/nigerian_student_male_1780269506237.png" 
                     alt="Tunde Alabi - UNILAG Student" 
                     referrerPolicy="no-referrer"
                     className="w-12 h-12 rounded-full object-cover border-2 border-primary"
@@ -923,7 +916,7 @@ export default function LandingView({ onNavigate, isLoggedIn }: LandingViewProps
                 </p>
                 <div className="flex items-center gap-4 border-t border-outline-variant pt-4">
                   <img 
-                    src={nigerianStudentFemale} 
+                    src="/src/assets/images/nigerian_student_female_1780269524235.png" 
                     alt="Chioma Adebayo - UI Student" 
                     referrerPolicy="no-referrer"
                     className="w-12 h-12 rounded-full object-cover border-2 border-secondary"
@@ -943,7 +936,7 @@ export default function LandingView({ onNavigate, isLoggedIn }: LandingViewProps
                 </p>
                 <div className="flex items-center gap-4 border-t border-outline-variant pt-4">
                   <img 
-                    src={nigerianStudentsGroup} 
+                    src="/src/assets/images/nigerian_students_group_1780269546516.png" 
                     alt="Study Group Collaboration" 
                     referrerPolicy="no-referrer"
                     className="w-12 h-12 rounded-full object-cover border-2 border-tertiary"
