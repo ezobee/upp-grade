@@ -21,7 +21,7 @@ app.get('*', (req, res) => {
   if (fs.existsSync(indexPath)) {
     res.sendFile(indexPath);
   } else {
-    res.status(404).send('Frontend build folder (dist/) not found. Please trigger a rebuild on Hostinger.');
+    res.status(404).send('Frontend build folder (dist/) not found. Ensure you built the project and pushed the folder.');
   }
 });
 
