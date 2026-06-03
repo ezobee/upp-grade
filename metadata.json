@@ -1,6 +1,8 @@
 {
-  "name": "EduSuite",
-  "description": "An academic companion for Nigerian university students pre-loaded with comprehensive lists of Nigerian universities, faculties, and departments. Incorporates CGPA tracking, study planners, ledger systems, and document hubs with high responsive support.",
+  "name": "Hostinger Vite App",
+  "description": "An express-served Vite application deployed on Hostinger",
   "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
 }
