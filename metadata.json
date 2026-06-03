@@ -1,0 +1,6 @@
+{
+  "name": "EduSuite",
+  "description": "An academic companion for Nigerian university students pre-loaded with comprehensive lists of Nigerian universities, faculties, and departments. Incorporates CGPA tracking, study planners, ledger systems, and document hubs with high responsive support.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
